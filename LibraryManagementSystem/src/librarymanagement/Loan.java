@@ -1,0 +1,40 @@
+package librarymanagement;
+
+import java.util.Date;
+
+public class Loan {
+
+    private Date borrowDate;
+    private Date dueDate;
+    private Date returnDate;
+    private LibraryItem item;
+
+    public Loan(Date borrowDate, Date dueDate, Date returnDate, LibraryItem item) {
+
+        this.borrowDate = borrowDate;
+        this.dueDate = dueDate;
+        this.returnDate = returnDate;
+        this.item = item;
+    }
+
+    public boolean isOverdue() {
+        Date checkDate = (returnDate != null)  ? returnDate : new Date();
+
+        return checkDate.after(dueDate);
+    }
+
+    public double getFine() {
+
+        if (!isOverdue()) {
+            return 0.0;
+        }
+
+        Date checkDate = (returnDate != null) ? returnDate : new Date();
+
+        long difference = checkDate.getTime() - dueDate.getTime();
+
+        long daysLate = (long) Math.ceil( difference / (1000.0 * 60 * 60 * 24) );
+
+        return daysLate * item.getDailyFine();
+    }
+}
