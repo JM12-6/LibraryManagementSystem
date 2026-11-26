@@ -1,17 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+import librarymanagement.LibraryItem;
 
-/**
- *
- * @author lenovo
- */
-public class Book extends LibraryItem {
+public class Magazine extends LibraryItem {
+
     private String author;
     private String isbn;
 
-    public Book(int id, String title, int year, String author, String isbn) {
+    public Magazine(int id, String title, int year,
+                    String author, String isbn) {
+
         super(id, title, year);
         this.author = author;
         this.isbn = isbn;
