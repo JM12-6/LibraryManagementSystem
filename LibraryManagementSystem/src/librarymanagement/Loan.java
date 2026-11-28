@@ -10,9 +10,7 @@ public class Loan {
     private Member member;
     private LibraryItem item;
 
-    public Loan(Date borrowDate, Date dueDate,
-                Date returnDate, Member member,
-                LibraryItem item) {
+    public Loan(Date borrowDate, Date dueDate,Date returnDate, Member member,LibraryItem item) {
 
         this.borrowDate = borrowDate;
         this.dueDate = dueDate;
@@ -47,7 +45,7 @@ public class Loan {
         return item.calculateFine((int) daysLate);
     }
     
-    //ضفتهم عشان كلاس المكتبه
+    
     public Date getReturnDate() {
         return returnDate;
     }
