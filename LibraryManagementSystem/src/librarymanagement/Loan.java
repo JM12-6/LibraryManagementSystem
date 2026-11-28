@@ -46,4 +46,21 @@ public class Loan {
 
         return item.calculateFine((int) daysLate);
     }
+    
+    //ضفتهم عشان كلاس المكتبه
+    public Date getReturnDate() {
+        return returnDate;
+    }
+
+    public void setReturnDate(Date returnDate) {
+        this.returnDate = returnDate;
+    }
+
+    public LibraryItem getItem() {
+        return item;
+    }
+
+    public Member getMember() {
+        return member;
+    }
 }
