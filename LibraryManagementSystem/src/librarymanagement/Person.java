@@ -1,10 +1,14 @@
 package librarymanagement;
 
+// Represents a person in the library system
 public abstract class Person{
+    
+    // Stores the basic information of a person
      private int id;
     private String name;
     private String phone;
 
+    // Initializes a person with ID, name, and phone number
     public Person(int id, String name, String phone) {
         this.id = id;
         this.name = name;
@@ -23,5 +27,6 @@ public abstract class Person{
         return phone;
     }
 
+    // Returns the person's role
     public abstract String getRole();
 }
