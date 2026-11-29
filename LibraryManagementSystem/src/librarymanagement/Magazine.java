@@ -3,7 +3,6 @@ package librarymanagement;
 
 public class Magazine extends LibraryItem {
 
-    private String author;
     private int issueNumber;
 
     public Magazine(int id, String title, int year,
