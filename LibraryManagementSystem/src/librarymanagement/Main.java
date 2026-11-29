@@ -25,6 +25,10 @@ public class Main {
             System.out.println("8. Search Item");
             System.out.println("9. Display All Items");
             System.out.println("10. Display All Members");
+            System.out.println("11. Edit Item");
+            System.out.println("12. Delete Item");
+            System.out.println("13. Edit Member");
+            System.out.println("14. Delete Member");
             System.out.println("0. Exit");
 
             System.out.print("Enter your choice: ");
@@ -43,6 +47,10 @@ public class Main {
                 case 9: displayItems(); break;
                 case 10: displayMembers(); break;
                 case 0: System.out.println("Thank you for using the library system!"); break;
+                case 11: editItem(); break;
+                case 12: deleteItem(); break;
+                case 13: editMember(); break;
+                case 14: deleteMember(); break;
 
                 default:
                     System.out.println("Invalid choice.");
@@ -113,13 +121,10 @@ public class Main {
         System.out.print("Enter year: ");
         int year = readInt();
 
-        System.out.print("Enter author: ");
-        String author = input.nextLine();
+        System.out.print("Enter Issue Number: ");
+        int issueNumber = readInt();
 
-        System.out.print("Enter ISBN: ");
-        String isbn = input.nextLine();
-
-        Magazine magazine = new Magazine(id, title, year, author, isbn);
+        Magazine magazine = new Magazine(id, title, year, issueNumber);
 
         library.addItem(magazine);
     }
@@ -224,4 +229,107 @@ public class Main {
             }
         }
     }
+    public static void editItem() {
+
+    System.out.print("Enter Item ID: ");
+    int id = readInt();
+
+    for (LibraryItem item : library.getItems()) {
+
+        if (item.getId() == id) {
+
+            System.out.print("Enter new title: ");
+            String title = input.nextLine();
+
+            System.out.print("Enter new year: ");
+            int year = readInt();
+
+            item.setTitle(title);
+            item.setYear(year);
+
+            System.out.println("Item updated successfully.");
+            return;
+        }
+    }
+
+    System.out.println("Item not found.");
+}
+    public static void deleteItem() {
+
+    System.out.print("Enter Item ID: ");
+    int id = readInt();
+
+    for (int i = 0; i < library.getItems().size(); i++) {
+
+        LibraryItem item = library.getItems().get(i);
+
+        if (item.getId() == id) {
+
+            if (item.getStatus() == ItemStatus.BORROWED) {
+                System.out.println("Cannot delete a borrowed item.");
+                return;
+            }
+
+            library.getItems().remove(i);
+            System.out.println("Item deleted successfully.");
+            return;
+        }
+    }
+
+    System.out.println("Item not found.");
+}
+    public static void editMember() {
+
+    System.out.print("Enter Member ID: ");
+    int id = readInt();
+
+    for (Member member : library.getMembers()) {
+
+        if (member.getId() == id) {
+
+            System.out.print("Enter new name: ");
+            String name = input.nextLine();
+
+            System.out.print("Enter new phone: ");
+            String phone = input.nextLine();
+
+            member.setName(name);
+            member.setPhone(phone);
+
+            System.out.println("Member updated successfully.");
+            return;
+        }
+    }
+
+    System.out.println("Member not found.");
+}
+    public static void deleteMember() {
+
+    System.out.print("Enter Member ID: ");
+    int id = readInt();
+
+    for (int i = 0; i < library.getMembers().size(); i++) {
+
+        Member member = library.getMembers().get(i);
+
+        if (member.getId() == id) {
+
+            for (Loan loan : library.getLoans()) {
+
+                if (loan.getMember().getId() == id &&
+                    loan.getReturnDate() == null) {
+
+                    System.out.println("Cannot delete a member with an active loan.");
+                    return;
+                }
+            }
+
+            library.getMembers().remove(i);
+            System.out.println("Member deleted successfully.");
+            return;
+        }
+    }
+
+    System.out.println("Member not found.");
+}
 }
