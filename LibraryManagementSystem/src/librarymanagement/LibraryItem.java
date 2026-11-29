@@ -53,7 +53,9 @@ public abstract class LibraryItem implements Borrowable {
     public int getYear() { return year; }
     public ItemStatus getStatus() { return status; }
     public void setStatus(ItemStatus status) { this.status = status; }
-
+    public void setTitle(String title) { this.title = title;}
+    public void setYear(int year) {  this.year = year;}
+    
     @Override
     public String toString() {
         return getClass().getSimpleName() + " [" + id + "] " + title + " (" + year + ") - " + status;

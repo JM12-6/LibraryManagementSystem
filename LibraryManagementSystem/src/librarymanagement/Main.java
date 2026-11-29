@@ -51,8 +51,9 @@ public class Main {
                 case 12: deleteItem(); break;
                 case 13: editMember(); break;
                 case 14: deleteMember(); break;
+                
                 case 0: System.out.println("Thank you for using the library system!"); break;
-             
+               
                 default:
                     System.out.println("Invalid choice.");
             }
@@ -342,5 +343,4 @@ public static void addMagazine() {
         list.set(list.indexOf(old), updated);
         System.out.println("Member updated.");
     }
-
 }
