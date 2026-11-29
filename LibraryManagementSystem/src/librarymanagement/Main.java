@@ -51,7 +51,9 @@ public class Main {
                 case 12: deleteItem(); break;
                 case 13: editMember(); break;
                 case 14: deleteMember(); break;
-                case 0: System.out.println("Thank you for using the library system!"); break;
+                case 0: 
+                    System.out.println("Thank you for using the library system!");
+                    break;
 
                 default:
                     System.out.println("Invalid choice.");
@@ -227,5 +229,116 @@ public class Main {
                 System.out.println("ID: " + member.getId()+ " | Name: " + member.getName()+ " | Role: " + member.getRole());
             }
         }
+    }
+    static LibraryItem findItem(int id) {
+        for (LibraryItem i : library.getItems()) {
+            if (i.getId() == id) return i;
+        }
+        return null;
+    }
+
+    static Member findMember(int id) {
+        for (Member m : library.getMembers()) {
+            if (m.getId() == id) return m;
+        }
+        return null;
+    }
+
+    public static void deleteItem() {
+        System.out.print("Enter item ID to delete: ");
+        LibraryItem item = findItem(readInt());
+        if (item == null) {
+            System.out.println("Item not found.");
+            return;
+        }
+        if (item.getStatus() == ItemStatus.BORROWED) {
+            System.out.println("Cannot delete a borrowed item.");
+            return;
+        }
+        library.getItems().remove(item);
+        System.out.println("Item deleted.");
+    }
+
+    public static void editItem() {
+        System.out.print("Enter item ID to edit: ");
+        LibraryItem old = findItem(readInt());
+        if (old == null) {
+            System.out.println("Item not found.");
+            return;
+        }
+        if (old.getStatus() == ItemStatus.BORROWED) {
+            System.out.println("Cannot edit a borrowed item.");
+            return;
+        }
+
+        System.out.print("New title: ");
+        String title = input.nextLine();
+        System.out.print("New year: ");
+        int year = readInt();
+
+        LibraryItem updated;
+        if (old instanceof Book) {
+            System.out.print("New author: ");
+            String author = input.nextLine();
+            System.out.print("New ISBN: ");
+            String isbn = input.nextLine();
+            updated = new Book(old.getId(), title, year, author, isbn);
+        } else if (old instanceof Magazine) {
+            System.out.print("New issue number: ");
+            updated = new Magazine(old.getId(), title, year, readInt());
+        } else {
+            System.out.print("New duration in minutes: ");
+            updated = new DVD(old.getId(), title, year, readInt());
+        }
+
+        ArrayList<LibraryItem> list = library.getItems();
+        list.set(list.indexOf(old), updated);
+        System.out.println("Item updated.");
+    }
+
+    public static void deleteMember() {
+        System.out.print("Enter member ID to delete: ");
+        Member m = findMember(readInt());
+        if (m == null) {
+            System.out.println("Member not found.");
+            return;
+        }
+        if (m.getBorrowedCount() > 0) {
+            System.out.println("Member has borrowed items. Return them first.");
+            return;
+        }
+        library.getMembers().remove(m);
+        System.out.println("Member deleted.");
+    }
+
+    public static void editMember() {
+        System.out.print("Enter member ID to edit: ");
+        Member old = findMember(readInt());
+        if (old == null) {
+            System.out.println("Member not found.");
+            return;
+        }
+        if (old.getBorrowedCount() > 0) {
+            System.out.println("Member has borrowed items. Return them first.");
+            return;
+        }
+
+        System.out.print("New name: ");
+        String name = input.nextLine();
+        System.out.print("New phone: ");
+        String phone = input.nextLine();
+
+        Member updated;
+        if (old instanceof ChildMember) {
+            System.out.print("New guardian name: ");
+            String guardian = input.nextLine();
+            updated = new ChildMember(old.getId(), name, phone, old.getJoinDate(), guardian);
+        } else {
+            updated = new AdultMember(old.getId(), name, phone, old.getJoinDate());
+        }
+
+        ArrayList<Member> list = library.getMembers();
+        list.set(list.indexOf(old), updated);
+        System.out.println("Member updated.");
     }
 }
