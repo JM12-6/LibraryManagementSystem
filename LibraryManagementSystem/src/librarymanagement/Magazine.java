@@ -1,27 +1,25 @@
 package librarymanagement;
 
-import librarymanagement.LibraryItem;
 
 public class Magazine extends LibraryItem {
 
     private String author;
-    private String isbn;
+    private int issueNumber;
 
     public Magazine(int id, String title, int year,
-                    String author, String isbn) {
+                    int issueNumber ) {
 
         super(id, title, year);
-        this.author = author;
-        this.isbn = isbn;
+        this.issueNumber = issueNumber ;
     }
 
     @Override
     public int getLoanDays() {
-        return 21;
+        return 7 ;
     }
 
     @Override
     public double getDailyFine() {
-        return 0.5;
+        return 0.25;
     }
 }
