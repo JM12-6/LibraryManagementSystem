@@ -24,12 +24,12 @@ public class Main {
             System.out.println("7. Return Item");
             System.out.println("8. Search Item");
             System.out.println("9. Display All Items");
-            System.out.println("10. Display All Members");
             System.out.println("11. Edit Item");
             System.out.println("12. Delete Item");
             System.out.println("13. Edit Member");
             System.out.println("14. Delete Member");
             System.out.println("0. Exit");
+            
 
             System.out.print("Enter your choice: ");
             choice = readInt();
@@ -46,12 +46,12 @@ public class Main {
                 case 8: searchItem(); break;
                 case 9: displayItems(); break;
                 case 10: displayMembers(); break;
-                case 0: System.out.println("Thank you for using the library system!"); break;
                 case 11: editItem(); break;
                 case 12: deleteItem(); break;
                 case 13: editMember(); break;
                 case 14: deleteMember(); break;
-
+                case 0: System.out.println("Thank you for using the library system!"); break;
+                
                 default:
                     System.out.println("Invalid choice.");
             }
@@ -110,24 +110,24 @@ public class Main {
         library.addItem(dvd);
     }
 
-    public static void addMagazine() {
+public static void addMagazine() {
 
-        System.out.print("Enter ID: ");
-        int id = readInt();
+    System.out.print("Enter ID: ");
+    int id = readInt();
 
-        System.out.print("Enter title: ");
-        String title = input.nextLine();
+    System.out.print("Enter title: ");
+    String title = input.nextLine();
 
-        System.out.print("Enter year: ");
-        int year = readInt();
+    System.out.print("Enter year: ");
+    int year = readInt();
 
-        System.out.print("Enter Issue Number: ");
-        int issueNumber = readInt();
+    System.out.print("Enter Issue Number: ");
+    int issueNumber = readInt();
 
-        Magazine magazine = new Magazine(id, title, year, issueNumber);
+    Magazine magazine = new Magazine(id, title, year, issueNumber);
 
-        library.addItem(magazine);
-    }
+    library.addItem(magazine);
+}
 
     public static void addAdultMember() {
 
